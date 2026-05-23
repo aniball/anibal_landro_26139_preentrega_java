@@ -1,19 +1,5 @@
 package com.techlab.articulo.model;
 
-/*
- * CLASE ARTICULOALIMENTICIO
- * --------------------------------------------------
- * Esta clase también implementa calcularPrecioFinal(),
- * pero con otra lógica diferente.
- *
- * Regla didáctica elegida:
- * - si vence en 3 días o menos -> 20% de descuento
- * - si vence en 7 días o menos -> 10% de descuento
- * - si no -> mantiene el precio base
- *
- * Esto demuestra que dos clases distintas pueden implementar
- * el mismo método de manera diferente.
- */
 public class ArticuloAlimenticio extends Articulo {
 
     private int diasParaVencimiento;
@@ -37,22 +23,15 @@ public class ArticuloAlimenticio extends Articulo {
     }
 
     @Override
-    public String getDetalleEspecifico() {
-        return "Días para vencimiento: " + diasParaVencimiento;
-    }
-
-    @Override
     public double calcularPrecioFinal() {
         if (diasParaVencimiento <= 3) {
-            return getPrecio() * 0.80;
+            return precio * 0.8;
         }
 
         if (diasParaVencimiento <= 7) {
-            return getPrecio() * 0.90;
+            return precio * 0.9;
         }
 
-        return getPrecio();
+        return precio;
     }
-
-  
 }

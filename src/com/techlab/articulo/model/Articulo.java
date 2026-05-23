@@ -1,27 +1,14 @@
 package com.techlab.articulo.model;
 
 import com.techlab.articulo.interfaces.Calculable;
+import com.techlab.articulo.interfaces.Identificable;
 
-/*
- * CLASE ABSTRACTA ARTICULO
- * --------------------------------------------------
- * Ahora la clase Articulo implementa la interfaz Calculable.
- *
- * OJO:
- * Aunque Articulo implementa la interfaz,
- * no resuelve todavía el método calcularPrecioFinal().
- *
- * ¿Por qué puede hacer eso?
- * Porque es abstracta.
- *
- * Entonces deja la obligación para las clases hijas.
- */
-public abstract class Articulo implements Calculable {
+public abstract class Articulo implements Calculable, Identificable {
 
-    private int codigo;
-    private String nombre;
-    private double precio;
-    private Categoria categoria;
+    protected int codigo;
+    protected String nombre;
+    protected double precio;
+    protected Categoria categoria;
 
     public Articulo(int codigo, String nombre, double precio, Categoria categoria) {
         this.codigo = codigo;
@@ -64,18 +51,17 @@ public abstract class Articulo implements Calculable {
 
     public abstract String getTipoArticulo();
 
-    public abstract String getDetalleEspecifico();
+    public abstract double calcularPrecioFinal();
 
     @Override
     public String toString() {
-        return "Artículo {" +
-                "código=" + codigo +
+        return "Articulo{" +
+                "codigo=" + codigo +
                 ", nombre='" + nombre + '\'' +
-                ", precio base=" + precio +
-                ", categoría='" + categoria.getNombre() + '\'' +
+                ", precio=" + precio +
+                ", categoria=" + categoria +
                 ", tipo='" + getTipoArticulo() + '\'' +
-                ", detalle='" + getDetalleEspecifico() + '\'' +
-                ", precio final=" + calcularPrecioFinal() +
+                ", precioFinal=" + calcularPrecioFinal() +
                 '}';
     }
 }

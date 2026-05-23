@@ -1,6 +1,8 @@
 package com.techlab.articulo.model;
 
-public class Categoria {
+import com.techlab.articulo.interfaces.Identificable;
+
+public class Categoria implements Identificable {
 
     private int codigo;
     private String nombre;
@@ -12,6 +14,7 @@ public class Categoria {
         this.descripcion = descripcion;
     }
 
+    @Override
     public int getCodigo() {
         return codigo;
     }
@@ -38,10 +41,10 @@ public class Categoria {
 
     @Override
     public String toString() {
-        return "Categoría {" +
-                "código=" + codigo +
+        return "Categoria{" +
+                "codigo=" + codigo +
                 ", nombre='" + nombre + '\'' +
-                ", descripción='" + descripcion + '\'' +
+                ", descripcion='" + descripcion + '\'' +
                 '}';
     }
 }
